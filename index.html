@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRON: Evolution 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Post Processing -->
+    <script src="https://unpkg.com/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+</head>
+
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+        <div id="ui-overlay">
+            <h1 class="glitch" data-text="TRON: EVOLUTION">TRON: EVOLUTION</h1>
+
+            <div id="menu-screen">
+                <p class="instruction">SELECT ERA</p>
+                <div class="era-selector">
+                    <button class="era-btn active" data-era="classic">1982: THE GRID</button>
+                    <button class="era-btn" data-era="cyberpunk">1995: HACKER SPACE</button>
+                    <button class="era-btn" data-era="legacy">2010: LEGACY</button>
+                    <button class="era-btn" data-era="evolution">2025: EVOLUTION</button>
+                    <button class="era-btn" data-era="ares" style="color: #ff0000; border-color: #ff0000;">202X:
+                        ARES</button>
+                </div>
+
+                <div class="controls-info">
+                    <div class="p1">
+                        <span class="label">PLAYER 1 (BLUE)</span>
+                        <span class="keys">A / D (TURN)</span>
+                    </div>
+                    <div class="p2">
+                        <span class="label">PLAYER 2 (ORANGE)</span>
+                        <span class="keys">LEFT / RIGHT (TURN)</span>
+                    </div>
+                </div>
+
+                <div class="menu-actions">
+                    <button id="start-1p-btn">1 PLAYER (VS CPU)</button>
+                    <button id="start-2p-btn">2 PLAYERS (LOCAL)</button>
+                </div>
+            </div>
+
+            <div id="game-over-screen" class="hidden">
+                <h2 id="winner-text">BLUE WINS</h2>
+                <button id="restart-btn">REBOOT</button>
+                <button id="menu-btn">SYSTEM MENU</button>
+            </div>
+        </div>
+
+        <div id="hud-overlay">
+            <button id="camera-btn" class="hud-btn">CAMERA: OVERVIEW (C)</button>
+            <button id="bot-btn" class="hud-btn">BOT: OFF (B)</button>
+        </div>
+
+        <div class="scanline"></div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
